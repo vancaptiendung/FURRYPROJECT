@@ -1,0 +1,33 @@
+# Build artifacts
+build/
+cmake_build/
+CMakeCache.txt
+CMakeFiles/
+Makefile
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Dependency files (will be downloaded by CMake)
+external/glm/
+external/stb_image.h
+external/glm.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Compiler output
+*.obj
+*.lib

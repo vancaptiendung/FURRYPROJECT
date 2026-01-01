@@ -1,0 +1,41 @@
+
+PLACEHOLDER: This is a placeholder for cubemap texture.
+Please replace with actual image files:
+- right.jpg
+- left.jpg
+- top.jpg
+- bottom.jpg
+- front.jpg
+- back.jpg
+
+For testing purposes, you can:
+1. Use any 512x512+ JPEG/PNG images
+2. Create simple colored squares (Python PIL/OpenCV)
+3. Generate procedural textures
+
+Example Python script to generate test images:
+
+```python
+from PIL import Image, ImageDraw
+import os
+
+def create_test_image(color, filename):
+    img = Image.new('RGB', (512, 512), color)
+    draw = ImageDraw.Draw(img)
+    # Add a border to distinguish faces
+    draw.rectangle([10, 10, 502, 502], outline='white', width=5)
+    img.save(filename)
+
+colors = {
+    'right.jpg': (255, 0, 0),      # Red
+    'left.jpg': (0, 255, 0),       # Green
+    'top.jpg': (0, 0, 255),        # Blue
+    'bottom.jpg': (255, 255, 0),   # Yellow
+    'front.jpg': (255, 0, 255),    # Magenta
+    'back.jpg': (0, 255, 255)      # Cyan
+}
+
+for name, color in colors.items():
+    create_test_image(color, name)
+```
+
