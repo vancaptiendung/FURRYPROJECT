@@ -1,5 +1,6 @@
 #include "Camera.h"
 #include <glm/gtc/matrix_transform.hpp>
+#include <iostream>
 
 Camera::Camera(glm::vec3 position, glm::vec3 up, float yaw, float pitch)
     : Position(position), WorldUp(up), Yaw(yaw), Pitch(pitch),
@@ -19,7 +20,7 @@ Camera::Camera(float posX, float posY, float posZ, float upX, float upY, float u
 
 glm::mat4 Camera::GetViewMatrix() const
 {
-    return glm::lookAt(Position, Position + Front, Up);
+    return glm::lookAt(Position - Front * (3.0f + viewpointHeight)/2.0f, Position + Front, Up);
 }
 
 glm::mat4 Camera::GetProjectionMatrix(float aspect, float fov, float nearPlane, float farPlane) const
@@ -30,11 +31,13 @@ glm::mat4 Camera::GetProjectionMatrix(float aspect, float fov, float nearPlane, 
 void Camera::ProcessKeyboard(Camera_Movement direction, float deltaTime)
 {
     float velocity = MovementSpeed * deltaTime;
+
+    glm::vec3 realFront = glm::normalize(glm::vec3(Front.x, 0.0f, Front.z));
     
     if (direction == FORWARD)
-        Position += Front * velocity;
+        Position += realFront * velocity;
     if (direction == BACKWARD)
-        Position -= Front * velocity;
+        Position -= realFront * velocity;
     if (direction == LEFT)
         Position -= Right * velocity;
     if (direction == RIGHT)
@@ -47,6 +50,7 @@ void Camera::ProcessKeyboard(Camera_Movement direction, float deltaTime)
 
 void Camera::ProcessMouseMovement(float xoffset, float yoffset, bool constrainPitch)
 {
+    // std::cout<< xoffset <<", "<< yoffset <<std::endl;
     xoffset *= MouseSensitivity;
     yoffset *= MouseSensitivity;
 

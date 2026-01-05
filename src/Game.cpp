@@ -160,6 +160,7 @@ void Game::run()
         float currentTime = SDL_GetTicks() / 1000.0f;
         deltaTime = currentTime - lastFrameTime;
         lastFrameTime = currentTime;
+        cube->setPosition(camera.Position - glm::vec3(0.0f, 1.0f, 0.0f)); // Keep cube just below camera
 
         handleInput();
         update(deltaTime);
@@ -199,6 +200,10 @@ void Game::handleInput()
                 if (event.key.keysym.sym == SDLK_q && showMenu)
                 {
                     isRunning = false;  // Quit from menu
+                }
+
+                if (event.key.keysym.sym == SDLK_F5){
+                    camera.viewpointHeight *= -1.0f;
                 }
                 // Quick debug: press 'C' to move the test cube in front of the camera
                 if (event.key.keysym.sym == SDLK_c && !showMenu)

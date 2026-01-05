@@ -39,6 +39,8 @@ public:
     float Yaw;
     float Pitch;
 
+    float viewpointHeight = -3.0f;
+
     // Camera options
     float MovementSpeed;
     float MouseSensitivity;
