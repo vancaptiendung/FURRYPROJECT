@@ -16,19 +16,11 @@ if(NOT EXISTS "${PROJECT_SOURCE_DIR}/external/stb_image.h")
         SHOW_PROGRESS)
 endif()
 
-# Add include directories BEFORE finding packages
-include_directories(${PROJECT_SOURCE_DIR}/include)
-include_directories(${PROJECT_SOURCE_DIR}/external)
-
 # Find required packages
 find_package(OpenGL REQUIRED)
 find_package(GLEW REQUIRED)
 find_package(SDL2 REQUIRED)
-find_package(glm REQUIRED)
-
-# Include directories for external libraries
-include_directories(${SDL2_INCLUDE_DIRS})
-include_directories(${GLEW_INCLUDE_DIRS})
+find_package(assimp REQUIRED)
 
 # Source files
 set(SOURCES
@@ -40,16 +32,28 @@ set(SOURCES
     src/Cube.cpp
     src/Room.cpp
     src/Game.cpp
+    src/Player.cpp
+    src/texture.cpp
 )
 
 # Create executable
 add_executable(GameWithAI ${SOURCES})
+
+# Include directories for external libraries
+target_include_directories(GameWithAI PUBLIC
+    "${PROJECT_SOURCE_DIR}/include"
+    "${PROJECT_SOURCE_DIR}/external"
+    ${SDL2_INCLUDE_DIRS}
+    ${GLEW_INCLUDE_DIRS}
+    ${assimp_INCLUDE_DIRS}
+)
 
 # Link libraries
 target_link_libraries(GameWithAI
     OpenGL::OpenGL
     GLEW::GLEW
     SDL2::SDL2
+    assimp
 )
 
 # Copy resources and shaders to build directory

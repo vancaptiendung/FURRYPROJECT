@@ -39,7 +39,8 @@ public:
     float Yaw;
     float Pitch;
 
-    float viewpointHeight = -3.0f;
+    float viewpointFar = 3.0f;
+    int viewpointType = 0; // 0: third-person, 1: first-person 2: cinematic
 
     // Camera options
     float MovementSpeed;

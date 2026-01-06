@@ -20,7 +20,10 @@ Camera::Camera(float posX, float posY, float posZ, float upX, float upY, float u
 
 glm::mat4 Camera::GetViewMatrix() const
 {
-    return glm::lookAt(Position - Front * (3.0f + viewpointHeight)/2.0f, Position + Front, Up);
+    float viewpointDis = 0;
+    if (viewpointType == 1){viewpointDis = viewpointFar;}
+    if (viewpointType == 2){viewpointDis = -viewpointFar;}
+    return glm::lookAt(Position - Front * viewpointDis, Position + Front, Up);
 }
 
 glm::mat4 Camera::GetProjectionMatrix(float aspect, float fov, float nearPlane, float farPlane) const

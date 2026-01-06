@@ -2,6 +2,8 @@
 #include <iostream>
 #include <glm/gtc/matrix_transform.hpp>
 
+
+
 Game::Game(int width, int height, const std::string& title)
     : WindowWidth(width), WindowHeight(height), WindowTitle(title),
       window(nullptr), glContext(nullptr), terrain(nullptr), skybox(nullptr), cube(nullptr), sunCube(nullptr), room(nullptr),
@@ -68,6 +70,8 @@ bool Game::init()
 
     isRunning = true;
     lastFrameTime = SDL_GetTicks() / 1000.0f;
+
+    Character = new Player();
 
     return true;
 }
@@ -160,7 +164,7 @@ void Game::run()
         float currentTime = SDL_GetTicks() / 1000.0f;
         deltaTime = currentTime - lastFrameTime;
         lastFrameTime = currentTime;
-        cube->setPosition(camera.Position - glm::vec3(0.0f, 1.0f, 0.0f)); // Keep cube just below camera
+        // cube->setPosition(camera.Position - glm::vec3(0.0f, 1.0f, 0.0f)); // Keep cube just below camera
 
         handleInput();
         update(deltaTime);
@@ -203,7 +207,9 @@ void Game::handleInput()
                 }
 
                 if (event.key.keysym.sym == SDLK_F5){
-                    camera.viewpointHeight *= -1.0f;
+                    camera.viewpointType += 1.0f;
+                    camera.viewpointType %= 3;
+                    camera.viewpointFar = 3.0f;
                 }
                 // Quick debug: press 'C' to move the test cube in front of the camera
                 if (event.key.keysym.sym == SDLK_c && !showMenu)
@@ -252,6 +258,12 @@ void Game::handleInput()
                     SDL_SetWindowGrab(window, SDL_TRUE);
                 }
                 break;
+            case SDL_MOUSEWHEEL:
+                camera.viewpointFar += (float)(-event.wheel.y) * 0.5f;
+                if (camera.viewpointFar > 6.0f)
+                    camera.viewpointFar = 6.0f;
+                if (camera.viewpointFar < 1.5f)
+                    camera.viewpointFar = 1.5f;
         }
     }
 
@@ -335,6 +347,22 @@ void Game::render()
     model = glm::scale(model, glm::vec3(0.3f));
     sunShader->setMat4("model", model);
     cube->draw();
+
+    Character->characterShader->use();
+
+        // view/projection transformations
+    Character->characterShader->setMat4("projection", projection);
+    Character->characterShader->setMat4("view", view);
+
+    // render the loaded model
+    model = glm::mat4(1.0f);
+    model = glm::translate(model, camera.Position - glm::vec3(0.0f, 1.0f, 0.0f)); // translate it down so it's at the center of the scene
+    model = glm::scale(model, glm::vec3(1.25f));	// it's a bit too big for our scene, so scale it down
+    // rotate to front of the player
+    // std::cout<< camera.Yaw << std::endl;
+    model = glm::rotate(model, glm::radians(-camera.Yaw + 90.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+    Character->characterShader->setMat4("model", model);
+    if (camera.viewpointType != 0) Character->characterModel->Draw(*Character->characterShader);
 
     SDL_GL_SwapWindow(window);
 }

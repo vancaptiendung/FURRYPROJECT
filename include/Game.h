@@ -9,6 +9,7 @@
 #include "Skybox.h"
 #include "Cube.h"
 #include "Room.h"
+#include "Player.h"
 
 class Game
 {
@@ -27,6 +28,7 @@ private:
 
     SDL_Window* window;
     SDL_GLContext glContext;
+    Player* Character;
 
     Camera camera;
     Terrain* terrain;
