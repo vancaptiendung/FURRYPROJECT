@@ -52,7 +52,7 @@ Choose your path based on what you want to do:
 ## 📁 Project Structure
 
 ```
-gamewithAI/
+FurryGAME/
 │
 ├── 📄 GETTING_STARTED.md        ← START HERE (5 minutes)
 ├── 📄 PROJECT_SUMMARY.md         ← Architecture & overview
@@ -87,7 +87,7 @@ gamewithAI/
 │   └── [6 cubemap images]        # To be added by user
 │
 ├── build/                        (Output - Created by CMake)
-│   └── GameWithAI                # Final executable
+│   └── FurryGAME                # Final executable
 │
 ├── CMakeLists.txt               # Build configuration
 ├── build.sh                     # Linux/macOS build script
@@ -209,17 +209,17 @@ ESC     - Quit
 
 ### Build & Run
 ```bash
-cd /home/yguy/Documents/gamewithAI
+cd /home/yguy/Documents/FurryGAME
 ./build.sh              # On Linux/macOS
 # or build.bat         # On Windows
 cd build
-./GameWithAI            # Run executable
+./FurryGAME            # Run executable
 ```
 
 ### Develop & Iterate
 1. Edit code in `src/` or `include/`
 2. Rebuild: `cmake --build . --config Release`
-3. Run: `./GameWithAI`
+3. Run: `./FurryGAME`
 
 ### Modify Shaders
 1. Edit `.vert` or `.frag` file in `shaders/`
@@ -244,9 +244,9 @@ cmake --build . --config Debug        # Debug build
 
 ### Run
 ```bash
-./GameWithAI              # Linux/macOS
-GameWithAI.exe            # Windows
-./GameWithAI 2>&1         # Show errors
+./FurryGAME              # Linux/macOS
+FurryGAME.exe            # Windows
+./FurryGAME 2>&1         # Show errors
 ```
 
 ### Clean

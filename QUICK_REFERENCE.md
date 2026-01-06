@@ -79,7 +79,7 @@ build.bat
 
 ### Manual Build
 ```bash
-cd gamewithAI
+cd FurryGAME
 mkdir build
 cd build
 cmake ..
@@ -90,8 +90,8 @@ cmake --build . --config Release
 
 ```bash
 cd build
-./GameWithAI          # Linux/macOS
-GameWithAI.exe        # Windows
+./FurryGAME          # Linux/macOS
+FurryGAME.exe        # Windows
 ```
 
 ## Controls Reference

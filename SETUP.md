@@ -33,7 +33,7 @@ brew install sdl2 glew cmake
 
 1. **Navigate to project directory:**
    ```bash
-   cd /home/yguy/Documents/gamewithAI
+   cd /home/yguy/Documents/FurryGAME
    ```
 
 2. **Create and configure build directory:**
@@ -50,9 +50,9 @@ brew install sdl2 glew cmake
 
 4. **Run the application:**
    ```bash
-   ./GameWithAI          # Linux/macOS
+   ./FurryGAME          # Linux/macOS
    # or
-   GameWithAI.exe        # Windows
+   FurryGAME.exe        # Windows
    ```
 
 ## Creating Test Cubemap Images
@@ -136,10 +136,10 @@ cmake -DCMAKE_TOOLCHAIN_FILE=C:\path\to\vcpkg\scripts\buildsystems\vcpkg.cmake .
   - Windows: Update Visual Studio
 
 ### Permission Denied on Linux
-**Error:** `./GameWithAI: Permission denied`
+**Error:** `./FurryGAME: Permission denied`
 ```bash
-chmod +x build/GameWithAI
-./build/GameWithAI
+chmod +x build/FurryGAME
+./build/FurryGAME
 ```
 
 ## Project Structure Verification
@@ -147,10 +147,10 @@ chmod +x build/GameWithAI
 After setup, your directory should look like this:
 
 ```
-gamewithAI/
+FurryGAME/
 ├── build/                          # Build output (created by CMake)
-│   ├── GameWithAI                 # Executable (Linux/macOS)
-│   ├── GameWithAI.exe             # Executable (Windows)
+│   ├── FurryGAME                 # Executable (Linux/macOS)
+│   ├── FurryGAME.exe             # Executable (Windows)
 │   ├── shaders/                   # Copied by CMake
 │   │   ├── terrain.vert
 │   │   ├── terrain.frag
@@ -232,7 +232,7 @@ After initial setup:
    ```
 3. **Run:**
    ```bash
-   ./GameWithAI
+   ./FurryGAME
    ```
 
 For faster iteration, use Debug mode:

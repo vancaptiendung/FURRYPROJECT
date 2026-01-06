@@ -14,7 +14,7 @@ A modern C++ 3D graphics engine built with SDL2, OpenGL 3.3 Core, GLEW, and GLM.
 ## Project Structure
 
 ```
-gamewithAI/
+FurryGAME/
 ├── src/                  # C++ implementation files
 │   ├── main.cpp
 │   ├── Game.cpp
@@ -79,7 +79,7 @@ Download and install:
 ## Building
 
 ```bash
-cd gamewithAI
+cd FurryGAME
 mkdir build
 cd build
 cmake ..
@@ -92,7 +92,7 @@ The executable will be created in the `build/` directory.
 
 ```bash
 cd build
-./GameWithAI
+./FurryGAME
 ```
 
 **Note:** Ensure the `shaders/` and `resources/` directories are in the same directory as the executable, or modify the shader/resource paths in the code.

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
-project(GameWithAI)
+project(FurryGAME)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -37,10 +37,10 @@ set(SOURCES
 )
 
 # Create executable
-add_executable(GameWithAI ${SOURCES})
+add_executable(FurryGAME ${SOURCES})
 
 # Include directories for external libraries
-target_include_directories(GameWithAI PUBLIC
+target_include_directories(FurryGAME PUBLIC
     "${PROJECT_SOURCE_DIR}/include"
     "${PROJECT_SOURCE_DIR}/external"
     ${SDL2_INCLUDE_DIRS}
@@ -49,7 +49,7 @@ target_include_directories(GameWithAI PUBLIC
 )
 
 # Link libraries
-target_link_libraries(GameWithAI
+target_link_libraries(FurryGAME
     OpenGL::OpenGL
     GLEW::GLEW
     SDL2::SDL2
@@ -57,20 +57,20 @@ target_link_libraries(GameWithAI
 )
 
 # Copy resources and shaders to build directory
-add_custom_command(TARGET GameWithAI POST_BUILD
+add_custom_command(TARGET FurryGAME POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
     ${PROJECT_SOURCE_DIR}/shaders
     ${CMAKE_BINARY_DIR}/shaders
     COMMENT "Copying shaders to build directory")
 
-add_custom_command(TARGET GameWithAI POST_BUILD
+add_custom_command(TARGET FurryGAME POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
     ${PROJECT_SOURCE_DIR}/resources
     ${CMAKE_BINARY_DIR}/resources
     COMMENT "Copying resources to build directory")
 
 # Set working directory for Visual Studio
-set_property(TARGET GameWithAI PROPERTY VS_DEBUGGER_WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
+set_property(TARGET FurryGAME PROPERTY VS_DEBUGGER_WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
 
 message(STATUS "Build type: ${CMAKE_BUILD_TYPE}")
 message(STATUS "SDL2 path: ${SDL2_LIBRARIES}")

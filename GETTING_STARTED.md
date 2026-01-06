@@ -50,7 +50,7 @@ for name, color in colors.items():
 
 Run it:
 ```bash
-cd /home/yguy/Documents/gamewithAI
+cd /home/yguy/Documents/FurryGAME
 python3 gen_textures.py
 ```
 
@@ -63,21 +63,21 @@ Visit https://learnopengl.com/data/textures/skybox/ and download, then rename fi
 
 **Linux/macOS:**
 ```bash
-cd /home/yguy/Documents/gamewithAI
+cd /home/yguy/Documents/FurryGAME
 chmod +x build.sh
 ./build.sh
 ```
 
 **Windows:**
 ```cmd
-cd C:\Users\<YourUsername>\Documents\gamewithAI
+cd C:\Users\<YourUsername>\Documents\FurryGAME
 build.bat
 ```
 
 ### Option B: Manual Build
 
 ```bash
-cd /home/yguy/Documents/gamewithAI
+cd /home/yguy/Documents/FurryGAME
 mkdir build
 cd build
 cmake ..
@@ -89,10 +89,10 @@ cmake --build . --config Release
 ### After Build Success
 
 ```bash
-cd /home/yguy/Documents/gamewithAI/build
-./GameWithAI          # Linux/macOS
+cd /home/yguy/Documents/FurryGAME/build
+./FurryGAME          # Linux/macOS
 # or
-GameWithAI.exe        # Windows
+FurryGAME.exe        # Windows
 ```
 
 You should see a window open with:
@@ -144,7 +144,7 @@ When running correctly:
 ### Window Won't Open
 - Make sure OpenGL 3.3+ is supported: `glxinfo | grep "OpenGL version"`
 - Update GPU drivers
-- Try running with `./GameWithAI 2>&1` to see console output
+- Try running with `./FurryGAME 2>&1` to see console output
 
 ### Shaders Not Found
 - Verify `shaders/` folder exists next to executable

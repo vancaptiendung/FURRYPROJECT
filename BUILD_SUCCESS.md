@@ -6,7 +6,7 @@ Your 3D Graphics Engine has been compiled and is ready to use!
 
 ### Build Details
 
-- **Executable**: `/home/yguy/Documents/gamewithAI/build/GameWithAI`
+- **Executable**: `/home/yguy/Documents/FurryGAME/build/FurryGAME`
 - **Size**: 237 KB
 - **Build Time**: ~2 minutes (one-time)
 - **OpenGL Version**: 4.6 Core Profile (Mesa)
@@ -33,8 +33,8 @@ The following test images have been created in `build/resources/`:
 ### How to Run
 
 ```bash
-cd /home/yguy/Documents/gamewithAI/build
-./GameWithAI
+cd /home/yguy/Documents/FurryGAME/build
+./FurryGAME
 ```
 
 ### Controls
@@ -55,13 +55,13 @@ When you run the engine:
 
 ### Files Generated
 
-- **Executable**: `GameWithAI`
+- **Executable**: `FurryGAME`
 - **Shaders**: Copied to `shaders/` subdirectory
 - **Resources**: Cubemap images in `resources/` subdirectory
 
 ### Next Steps
 
-1. **Test the Engine**: Run `./GameWithAI` and explore
+1. **Test the Engine**: Run `./FurryGAME` and explore
 2. **Add Real Textures**: Replace colored JPEGs with actual skybox images
 3. **Customize Physics**: Edit `include/Camera.h` constants
 4. **Modify Shaders**: Edit files in `shaders/` directory

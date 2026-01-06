@@ -42,7 +42,7 @@ echo ==================================
 echo.
 echo To run the application:
 echo   cd build
-echo   GameWithAI.exe
+echo   FurryGAME.exe
 echo.
 echo Make sure the following directories exist relative to the executable:
 echo   - shaders\

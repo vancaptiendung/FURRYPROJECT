@@ -16,7 +16,7 @@ A complete, production-ready **3D Graphics Engine** written in modern C++ (C++17
 ## 📁 Complete Project Structure
 
 ```
-/home/yguy/Documents/gamewithAI/
+/home/yguy/Documents/FurryGAME/
 │
 ├── src/                              (Implementation Files)
 │   ├── main.cpp                      # Application entry point
@@ -49,8 +49,8 @@ A complete, production-ready **3D Graphics Engine** written in modern C++ (C++17
 │   └── back.jpg
 │
 ├── build/                            (Build Output - Created by CMake)
-│   └── GameWithAI                    # Executable (Linux/macOS)
-│   └── GameWithAI.exe                # Executable (Windows)
+│   └── FurryGAME                    # Executable (Linux/macOS)
+│   └── FurryGAME.exe                # Executable (Windows)
 │
 ├── external/                         (Auto-Downloaded Dependencies)
 │   ├── glm/                          # GLM headers
@@ -131,12 +131,12 @@ A complete, production-ready **3D Graphics Engine** written in modern C++ (C++17
 ### Quick Start (All Platforms)
 
 ```bash
-cd /home/yguy/Documents/gamewithAI
+cd /home/yguy/Documents/FurryGAME
 mkdir build
 cd build
 cmake ..
 cmake --build . --config Release
-./GameWithAI  # or GameWithAI.exe on Windows
+./FurryGAME  # or FurryGAME.exe on Windows
 ```
 
 ### Using Build Scripts
@@ -358,7 +358,7 @@ Perfect for:
 
 Ensure the following before running:
 
-- [ ] All files copied to `/home/yguy/Documents/gamewithAI/`
+- [ ] All files copied to `/home/yguy/Documents/FurryGAME/`
 - [ ] SDL2 and GLEW installed on system
 - [ ] CMake version 3.10 or higher
 - [ ] C++17 compatible compiler
